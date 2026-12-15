@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BiyoKal · Kadıköy Anadolu Lisesi Biyoloji Kulübü ve Zirvesi</title>
+<meta name="description" content="Kadıköy Anadolu Lisesi BiyoKal Kulübü resmi platformu: BiyoKal Zirvesi, projeler, yıl içi faaliyetler ve Mikroskop Dedektiflik Oyunu.">
+
+<!-- =====================================================================
+  BÖLÜM 0 · YEREL GÖRSEL YEDEK MEKANİZMASI
+  Aynı klasörde fotoğraf henüz yoksa bozuk ikon yerine açıklayıcı çerçeve gösterir.
+  ===================================================================== -->
+<script>
+function ph(img){
+  var en=document.documentElement.lang==='en';
+  var tr=img.dataset.trAlt||img.alt||'Görsel';
+  var e=img.getAttribute('data-en-alt')||tr;
+  var d=document.createElement('div');
+  d.className='ph';
+  d.setAttribute('role','img');
+  d.setAttribute('data-tr-label',tr);
+  d.setAttribute('data-en-label',e);
+  d.setAttribute('aria-label',en?e:tr);
+  d.innerHTML='<b></b><span></span><small></small>';
+  d.children[0].textContent=img.getAttribute('src');
+  var s=d.children[1];
+  s.dataset.tr=tr; s.dataset.en=e;
+  s.textContent=en?e:tr;
+  var n=d.children[2];
+  n.dataset.tr='Bu fotoğrafı index.html ile aynı klasöre bu adla ekleyin.';
+  n.dataset.en='Place this photo in the same folder as index.html with this filename.';
+  n.textContent=en?n.dataset.en:n.dataset.tr;
+  img.replaceWith(d);
+}
+</script>
+
+<style>
+/* =====================================================================
+   BÖLÜM 1 · TASARIM DEĞİŞKENLERİ (DESIGN TOKENS)
+   Yalnızca verilen 5 renk paleti kullanılır:
+   #386641 (Koyu Yeşil) · #6a994e (Orta Yeşil) · #a7c957 (Açık Yeşil)
+   #f2e8cf (Krem Zemin) · #bc4749 (Kiremit Vurgu)
+   ===================================================================== */
+:root{
+  --c-forest:#386641;
+  --c-leaf:#6a994e;
+  --c-lime:#a7c957;
+  --c-cream:#f2e8cf;
+  --c-crimson:#bc4749;
+
+  /* Erişilebilir okunabilirlik için türetilmiş kontrast tonları */
+  --c-ink:#1b3320;
+  --c-paper:#faf5e6;
+  --c-border:#c9cfa3;
+  --c-crimson-dark:#8e3234;
+
+  --rad:2px;
+  --font-serif:Georgia,"Times New Roman",serif;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+
+/* =====================================================================
+   BÖLÜM 2 · SIFIRLAMA VE TEMEL TİPOGRAFİ
+   ===================================================================== */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--c-cream);
+  color:var(--c-ink);
+  font:1rem/1.65 var(--font-sans);
+  overflow-x:hidden;
+  overflow-wrap:anywhere;
+}
+h1,h2,h3,h4{font-family:var(--font-serif);line-height:1.16;margin:0 0 .55em;font-weight:700}
+h1{font-size:clamp(2rem,6vw,3.3rem);letter-spacing:-.015em}
+h2{font-size:clamp(1.4rem,4vw,2rem)}
+h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--c-forest)}
+img{max-width:100%;display:block}
+ul,ol{margin:0 0 1em;padding-left:1.25rem}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--c-crimson-dark);outline-offset:3px}
+
+.skip{
+  position:absolute;left:-999px;top:0;
+  background:var(--c-cream);color:var(--c-ink);
+  padding:.65rem 1rem;z-index:100;font-weight:700;
+}
+.skip:focus{left:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.1rem}
+
+/* =====================================================================
+   BÖLÜM 3 · ÜST GEZİNTİ ÇUBUĞU VE KENAR MENÜ (DRAWER)
+   ===================================================================== */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--c-forest);color:var(--c-cream);
+  border-bottom:3px solid var(--c-lime);
+}
+.topbar .wrap{display:flex;align-items:center;gap:.75rem;min-height:60px}
+.topbar :focus-visible{outline-color:var(--c-cream)}
+
+.brand{
+  display:flex;align-items:baseline;gap:.55rem;
+  text-decoration:none;color:var(--c-cream);margin-right:auto;
+}
+.brand-main{font:700 1.25rem var(--font-serif);letter-spacing:.01em}
+.brand-sub{font-size:.82rem;color:var(--c-lime);font-weight:600}
+
+.icon-btn{
+  background:transparent;color:var(--c-cream);
+  border:2px solid var(--c-cream);
+  font:inherit;font-weight:700;font-size:.9rem;
+  padding:.4rem .8rem;cursor:pointer;
+  border-radius:var(--rad);min-height:40px;
+  transition:background .2s,color .2s;
+}
+.icon-btn:hover{background:rgba(242,232,207,.14)}
+.icon-btn[aria-pressed=true]{background:var(--c-cream);color:var(--c-forest)}
+
+.lang-switch{display:flex}
+.lang-switch .icon-btn:first-child{border-radius:var(--rad) 0 0 var(--rad)}
+.lang-switch .icon-btn:last-child{border-radius:0 var(--rad) var(--rad) 0;margin-left:-2px}
+
+.scrim{position:fixed;inset:0;background:rgba(27,51,32,.62);z-index:40}
+.drawer{
+  position:fixed;inset:0 auto 0 0;
+  width:min(340px,88vw);
+  background:var(--c-paper);
+  z-index:50;padding:1.1rem;overflow:auto;
+  border-right:5px solid var(--c-forest);
+  transform:translateX(-103%);
+  transition:transform .28s ease;
+}
+.drawer.open{transform:none}
+.drawer-head{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:.75rem;margin-bottom:.75rem;
+  border-bottom:2px solid var(--c-border);
+  font:700 1.05rem var(--font-serif);color:var(--c-forest);
+}
+.drawer-head .icon-btn{color:var(--c-forest);border-color:var(--c-forest)}
+.drawer ul{list-style:none;padding:0;margin:0}
+.drawer ul ul{margin:.2rem 0 .5rem .9rem;border-left:2px solid var(--c-lime)}
+.drawer a{
+  display:block;padding:.55rem .75rem;
+  text-decoration:none;color:var(--c-ink);
+  font-weight:700;border-radius:var(--rad);
+}
+.drawer ul ul a{font-weight:400;font-size:.95rem}
+.drawer a:hover{background:var(--c-cream)}
+.drawer a[aria-current=page]{background:var(--c-forest);color:var(--c-cream)}
+
+/* =====================================================================
+   BÖLÜM 4 · GÖRÜNÜMLER, ANA PORTAL VE KURUMSAL IZGARA YAPISI
+   ===================================================================== */
+.view{padding:2rem 0 3.5rem;animation:fadeSlide .32s ease}
+.view.no-top{padding-top:0}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.crumb{font-size:.9rem;margin-bottom:1rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.crumb a{text-decoration:none;font-weight:700}
+.crumb a:hover{text-decoration:underline}
+
+.eyebrow{
+  display:inline-block;
+  font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--c-crimson-dark);margin-bottom:.45rem;
+}
+.lead{font-size:1.12rem;max-width:62ch;color:var(--c-ink)}
+
+/* Ana Sayfa Üst Portal Başlığı */
+.portal-header{
+  background:var(--c-paper);
+  border-bottom:2px solid var(--c-border);
+  padding:2.2rem 0 2rem;
+}
+.portal-grid{
+  display:grid;gap:1.5rem;
+  grid-template-columns:1.25fr .85fr;
+  align-items:center;
+}
+.portal-meta{
+  display:flex;flex-wrap:wrap;gap:.5rem;
+  list-style:none;padding:0;margin:1rem 0 0;
+}
+.portal-meta li{
+  background:var(--c-cream);
+  border:1px solid var(--c-border);
+  padding:.3rem .7rem;font-size:.88rem;font-weight:600;
+  border-radius:var(--rad);
+}
+.portal-visual{
+  border:2px solid var(--c-forest);
+  background:var(--c-cream);
+  padding:.45rem;
+}
+.portal-visual img,.portal-visual .ph{aspect-ratio:16/10;max-height:260px}
+
+/* Ana Sayfa İki Ana Kapı: Zirve ve BiyoKal Kulübü eşit ağırlıkta */
+.pillars{
+  display:grid;gap:1.25rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));
+  margin:1.5rem 0 2rem;
+}
+.pillar{
+  background:var(--c-paper);
+  border:1px solid var(--c-border);
+  border-top:6px solid var(--c-forest);
+  padding:1.35rem;
+  border-radius:var(--rad);
+  display:flex;flex-direction:column;justify-content:space-between;gap:1rem;
+}
+.pillar.summit{border-top-color:var(--c-crimson)}
+.pillar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.badge{
+  background:var(--c-lime);color:var(--c-ink);
+  font-size:.78rem;font-weight:700;padding:.2rem .55rem;
+  border-radius:var(--rad);white-space:nowrap;
+}
+.pillar.summit .badge{background:var(--c-crimson);color:var(--c-cream)}
+.sub-links{
+  list-style:none;padding:0;margin:0;
+  border-top:1px solid var(--c-border);
+}
+.sub-links li{border-bottom:1px solid var(--c-border)}
+.sub-links a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.55rem .2rem;text-decoration:none;font-weight:600;color:var(--c-ink);
+}
+.sub-links a:hover{color:var(--c-crimson-dark);padding-left:.35rem}
+
+/* Genel Izgara ve Kartlar */
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));margin:1.2rem 0}
+.split{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start;margin:1.2rem 0}
+.band{border-top:3px solid var(--c-forest);margin-top:2.2rem;padding-top:1.5rem}
+
+.card{
+  display:block;
+  background:var(--c-paper);
+  border:1px solid var(--c-border);
+  border-top:5px solid var(--c-leaf);
+  border-radius:var(--rad);
+  padding:1.1rem;
+  text-decoration:none;color:var(--c-ink);
+  transition:border-color .2s,transform .2s;
+  min-width:0;
+}
+a.card:hover{border-top-color:var(--c-crimson);transform:translateY(-2px)}
+.card h3{color:var(--c-forest)}
+.card p:last-child,.card ul:last-child{margin-bottom:0}
+.card.hot{border-top-color:var(--c-crimson)}
+
+.tag{
+  display:inline-block;background:var(--c-lime);color:var(--c-ink);
+  font-weight:700;font-size:.84rem;padding:.22rem .6rem;
+  border-radius:var(--rad);margin:0 .35rem .35rem 0;
+}
+.tags{margin:.6rem 0 1rem}
+
+/* Düğmeler */
+.btn{
+  display:inline-block;padding:.68rem 1.15rem;
+  border:2px solid var(--c-forest);
+  background:var(--c-forest);color:var(--c-cream);
+  font:inherit;font-weight:700;text-decoration:none;
+  cursor:pointer;border-radius:var(--rad);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.btn:hover{background:var(--c-ink);border-color:var(--c-ink)}
+.btn.alt{background:transparent;color:var(--c-forest)}
+.btn.alt:hover{background:var(--c-forest);color:var(--c-cream)}
+.btn.crimson{background:var(--c-crimson);border-color:var(--c-crimson);color:var(--c-cream)}
+.btn.crimson:hover{background:var(--c-crimson-dark);border-color:var(--c-crimson-dark)}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+
+/* Sıralı Akış */
+.steps{counter-reset:step;list-style:none;padding:0;display:grid;gap:.7rem}
+.steps li{
+  counter-increment:step;position:relative;
+  background:var(--c-paper);border-left:5px solid var(--c-leaf);
+  padding:.8rem 1rem .8rem 3.1rem;border-radius:var(--rad);
+}
+.steps li::before{
+  content:counter(step);position:absolute;left:1rem;top:.68rem;
+  font:700 1.35rem var(--font-serif);color:var(--c-crimson-dark);
+}
+
+/* Görseller ve Yer Tutucular */
+figure{margin:0}
+figure img,.ph{
+  width:100%;aspect-ratio:4/3;object-fit:cover;max-height:320px;
+  border-radius:var(--rad);border:1px solid var(--c-border);
+}
+figcaption{font-size:.88rem;padding-top:.4rem;color:var(--c-forest);font-weight:600}
+.ph{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:.3rem;text-align:center;padding:1rem;
+  background:repeating-linear-gradient(45deg,var(--c-paper),var(--c-paper) 10px,var(--c-cream) 10px,var(--c-cream) 20px);
+  border:2px dashed var(--c-leaf);color:var(--c-ink);font-size:.88rem;overflow:hidden;
+}
+.ph b{font-family:var(--font-serif);color:var(--c-forest);word-break:break-all}
+
+/* Filtre, Akordiyon, Günlük, Oyun */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.filters button{
+  font:inherit;font-weight:600;padding:.45rem .9rem;
+  border:2px solid var(--c-forest);background:transparent;color:var(--c-forest);
+  cursor:pointer;border-radius:var(--rad);
+}
+.filters button[aria-pressed=true]{background:var(--c-forest);color:var(--c-cream)}
+.card.pop{animation:fadeSlide .28s ease}
+
+details{
+  background:var(--c-paper);border:1px solid var(--c-border);
+  border-left:5px solid var(--c-leaf);margin:.6rem 0;border-radius:var(--rad);
+}
+summary{
+  padding:.9rem 1rem;font-weight:700;cursor:pointer;list-style:none;
+  display:flex;justify-content:space-between;gap:1rem;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.35rem;line-height:1;color:var(--c-crimson-dark)}
+details[open]>summary::after{content:"−"}
+details>div{padding:0 1rem 1rem;animation:fadeSlide .25s ease}
+
+label{font-weight:700;display:block;margin-bottom:.25rem}
+input{
+  width:100%;font:inherit;padding:.65rem;
+  border:2px solid var(--c-forest);background:#fff;color:var(--c-ink);
+  border-radius:var(--rad);
+}
+.log{background:var(--c-paper);border:1px solid var(--c-border);padding:.8rem .8rem .8rem 2rem;margin:.8rem 0;border-radius:var(--rad)}
+.slot{border:2px dashed var(--c-leaf);padding:1rem;background:var(--c-paper);border-radius:var(--rad)}
+iframe.game{width:100%;height:min(70vh,560px);border:2px solid var(--c-forest);background:#fff;border-radius:var(--rad)}
+
+/* Altbilgi */
+footer{background:var(--c-forest);color:var(--c-cream);padding:2rem 0;border-top:4px solid var(--c-lime)}
+footer .wrap{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+footer p{margin:0 0 .4rem}
+footer a{color:var(--c-lime)}
+footer :focus-visible{outline-color:var(--c-cream)}
+
+/* =====================================================================
+   BÖLÜM 5 · MOBİL OPTİMİZASYON VE HAREKET TERCİHİ
+   ===================================================================== */
+@media (max-width:760px){
+  .portal-grid{grid-template-columns:1fr}
+  .brand-sub{display:none}
+}
+@media (max-width:560px){
+  .view{padding:1.4rem 0 2.5rem}
+  .view.no-top{padding-top:0}
+  figure img,.ph{max-height:220px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main" data-en="Skip to main content">İçeriğe geç</a>
+
+<!-- ============ ÜST ÇUBUK ============ -->
+<header class="topbar">
+  <div class="wrap">
+    <button class="icon-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer" data-en-label="Open menu" aria-label="Menüyü aç">☰ <span data-en="Menu">Menü</span></button>
+    <a class="brand" href="#anasayfa">
+      <span class="brand-main">BiyoKal</span>
+      <span class="brand-sub" data-en="Biology &amp; Life Sciences Portal">Biyoloji ve Yaşam Bilimleri Portalı</span>
+    </a>
+    <div class="lang-switch" role="group" aria-label="Dil / Language">
+      <button class="icon-btn" data-lang="tr" aria-pressed="true" lang="tr">TR</button>
+      <button class="icon-btn" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ AÇILIR-KAPANIR KENAR MENÜ ============ -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Site menüsü" data-en-label="Site menu" inert>
+  <div class="drawer-head">
+    <span data-en="Navigation">Site Haritası</span>
+    <button class="icon-btn" id="menu-close" data-en-label="Close menu" aria-label="Menüyü kapat">✕</button>
+  </div>
+  <nav id="drawer-nav" aria-label="Ana gezinme" data-en-label="Main navigation"></nav>
+</aside>
+
+<main id="main" tabindex="-1">
+
+<!-- =====================================================================
+  1. ANA SAYFA (#anasayfa) — Zirve ve BiyoKal'ı eşit ağırlıkta sunan merkez
+  ===================================================================== -->
+<section class="view no-top" id="v-anasayfa" aria-labelledby="h-anasayfa">
+  <div class="portal-header">
+    <div class="wrap portal-grid">
+      <div>
+        <span class="eyebrow" data-en="Kadıköy Anadolu High School · BiyoKal Club">Kadıköy Anadolu Lisesi · BiyoKal Kulübü</span>
+        <h1 id="h-anasayfa" tabindex="-1" data-en="Where Biology Meets Research, Debate and Practice">Biyolojinin Araştırma, Tartışma ve Uygulamayla Buluştuğu Merkez</h1>
+        <p class="lead" data-en="Explore our student-run biology summit, year-round club studies, international science partnerships and interactive microscope tools from one hub.">Öğrenci yönetimindeki biyoloji zirvemizi, yıl boyu süren kulüp çalışmalarımızı, uluslararası bilim ortaklıklarımızı ve etkileşimli mikroskop araçlarımızı tek merkezden keşfedin.</p>
+        <ul class="portal-meta">
+          <li data-en="BiyoKal Summit · Around April">BiyoKal Zirvesi · Nisan Civarı</li>
+          <li data-en="Türkiye–Japan Project · March 2027">Türkiye–Japonya Projesi · Mart 2027</li>
+          <li data-en="Active Lab &amp; Field Work">Aktif Laboratuvar ve Saha Çalışmaları</li>
+        </ul>
+      </div>
+      <!-- GÖRSEL: ./zirve1.jpeg → Kulüp veya zirve ekosistemini temsil eden yatay kapak görseli -->
+      <figure class="portal-visual">
+        <img src="./zirve1.jpeg" alt="BiyoKal çalışmaları ve zirve genel görünümü" data-en-alt="BiyoKal studies and summit overview" onerror="ph(this)">
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- İKİ ANA SÜTUN: ZİRVE VE BİYOKAL KULÜBÜ -->
+    <div class="pillars">
+      <!-- Sütun 1: Zirve -->
+      <article class="pillar summit">
+        <div>
+          <div class="pillar-head">
+            <h2 data-en="BiyoKal Summit">BiyoKal Zirvesi</h2>
+            <span class="badge" data-en="Summit">Zirve</span>
+          </div>
+          <p data-en="A weekend biology summit hosted at our school, bringing together students mainly from other schools for case debates and hands-on experiments.">Ağırlıklı olarak farklı okullardan gelen öğrencileri case tartışmaları ve uygulamalı deneyler etrafında buluşturan hafta sonu biyoloji zirvesi.</p>
+          <ul class="sub-links">
+            <li><a href="#zirve-hakkinda"><span data-en="About the Summit">Zirve Hakkında Temel Bilgiler</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="#zirve-on-calismalar"><span data-en="Work Before the Summit">Zirveden Önce Yapılan Çalışmalar</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="#zirve-caseler-deneyler"><span data-en="Cases &amp; Experiments (2 Stages)">Tartışılacak Konular ve Deneyler</span><span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+        <div class="row">
+          <a class="btn crimson" href="#zirve" data-en="Open Summit Page">Zirve Sayfasına Git</a>
+        </div>
+      </article>
+
+      <!-- Sütun 2: BiyoKal Kulübü -->
+      <article class="pillar">
+        <div>
+          <div class="pillar-head">
+            <h2 data-en="BiyoKal Club">BiyoKal Kulübü</h2>
+            <span class="badge" data-en="Club">Kulüp</span>
+          </div>
+          <p data-en="Our annual projects, microscope studies, EthnoHerba, the Türkiye–Japan joint project, Science Fair work and the Microscope Detective Game.">Yıllık projelerimiz, mikroskop çalışmalarımız, EthnoHerba, Türkiye–Japonya ortak projesi, Bilim Şenliği ve Mikroskop Dedektiflik Oyunu.</p>
+          <ul class="sub-links">
+            <li><a href="#biyokal-genel"><span data-en="Past Work &amp; Future Plans">Yaptıklarımız ve Gelecek Planlarımız</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="#biyokal-bu-yil"><span data-en="This Year’s Club Activities">Bu Yılki Kulüp Faaliyetleri</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="#biyokal-projeler"><span data-en="Featured Projects (Japan, EthnoHerba)">Öne Çıkan Projeler</span><span aria-hidden="true">→</span></a></li>
+            <li><a href="#biyokal-mikroskop-oyunu"><span data-en="Microscope Detective Game">Mikroskop Dedektiflik Oyunu</span><span aria-hidden="true">→</span></a></li>
+          </ul>
+        </div>
+        <div class="row">
+          <a class="btn" href="#biyokal" data-en="Open Club Page">BiyoKal Sayfasına Git</a>
+        </div>
+      </article>
+    </div>
+
+    <!-- Hızlı Erişim Kartları (Duyurular ve SSS) -->
+    <h2 data-en="Quick Access">Hızlı Erişim ve Güncel Akış</h2>
+    <div class="grid">
+      <a class="card hot" href="#duyurular">
+        <h3 data-en="Announcements &amp; Calendar">Duyurular ve Takvim</h3>
+        <p data-en="Food Safety &amp; Health talk (16.12.2026 · 11.00), Summit date updates and March 2027 Japan schedule.">Gıda Güvenliği ve Sağlık konuşması (16.12.2026 · 11.00), Zirve tarih güncellemeleri ve Mart 2027 Japonya takvimi.</p>
+      </a>
+      <a class="card" href="#sss">
+        <h3 data-en="Frequently Asked Questions">Sık Sorulan Sorular</h3>
+        <p data-en="Answers on participation from other schools, schedule and preparation.">Diğer okullardan katılım, süreç ve hazırlık hakkında merak edilenler.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+  2. ZİRVE ANA GÖRÜNÜMÜ (#zirve)
+  ===================================================================== -->
+<section class="view" id="v-zirve" aria-labelledby="h-zirve" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="← Home">← Ana Sayfa</a></p>
+  <span class="eyebrow" data-en="BiyoKal Summit · April Weekend · At School">BiyoKal Zirvesi · Nisan Civarı Hafta Sonu · Okulda</span>
+  <h1 id="h-zirve" tabindex="-1" data-en="BiyoKal Summit">BiyoKal Zirvesi</h1>
+  <p class="lead" data-en="An organization run by BiyoKal team members where participating students work in biology, give talks, observe experiments and gain hands-on experience.">Katılan öğrencilerin biyoloji alanında çalışmalar ve konuşmalar yapıp deneyler görerek deneyim ve bilgi kazandığı, BiyoKal görevlilerinin yönetimiyle düzenlenen organizasyon.</p>
+  <div class="grid" data-children="zirve"></div>
+</div></section>
+
+<!-- GÖRÜNÜM: ZİRVE HAKKINDA (#zirve-hakkinda) -->
+<section class="view" id="v-zirve-hakkinda" aria-labelledby="h-zirve-hakkinda" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="Home">Ana Sayfa</a> / <a href="#zirve" data-en="Summit">Zirve</a></p>
+  <h1 id="h-zirve-hakkinda" tabindex="-1" data-en="About the Summit">Zirve Hakkında Temel Bilgiler</h1>
+  <p class="lead" data-en="A weekend biology platform designed primarily for visiting students from other schools alongside our own students.">Ağırlıklı olarak farklı okullardan gelecek öğrenciler ve kendi okulumuzun öğrencileri için kurgulanan hafta sonu biyoloji platformu.</p>
+  <div class="split">
+    <div>
+      <ul>
+        <li data-en="Core purpose: students conduct biology work, deliver talks, watch live experiments and build experience.">Temel amaç: öğrencilerin biyoloji alanında çalışmalar yapması, konuşmalar gerçekleştirmesi, deneyler görmesi ve bilgi/deneyim kazanması.</li>
+        <li data-en="Timing &amp; venue: planned for a weekend around April at Kadıköy Anadolu High School (exact date to be announced).">Zaman ve mekân: Nisan ayı civarında, hafta sonu, okulumuzda (kesin tarih duyurulacak).</li>
+        <li data-en="Participants: predominantly students from other schools, together with our school’s students.">Katılımcı profili: ağırlıklı olarak farklı okullardan gelen öğrenciler ve kendi okulumuzun öğrencileri.</li>
+        <li data-en="Management: coordinated and moderated by BiyoKal Club organizers.">Yönetim: BiyoKal Kulübü görevli ekibinin yönetiminde yürütülür.</li>
+      </ul>
+      <h2 data-en="How the Weekend Flows">Zirve Nasıl Şekillenecek?</h2>
+      <ol class="steps">
+        <li data-en="Opening &amp; briefing by the BiyoKal organizing team">Karşılama ve organizasyon ekibi açılışı</li>
+        <li data-en="Stage 1: Parliamentary / committee-style case debates">1. Aşama: Parlamento ve komite düzeninde case tartışmaları</li>
+        <li data-en="Stage 2: Experiments and microscopic activities between case sessions">2. Aşama: Case aralarında deneyler ve mikroskobik faaliyetler</li>
+        <li data-en="Closing resolutions and participant synthesis">Kapanış, çözüm önerileri ve genel değerlendirme</li>
+      </ol>
+    </div>
+    <!-- GÖRSEL: ./zirve2.jpeg → Zirve ortamını/salonu gösteren fotoğraf -->
+    <figure>
+      <img src="./zirve2.jpeg" alt="BiyoKal Zirvesi genel atmosferi" data-en-alt="BiyoKal Summit general atmosphere" onerror="ph(this)">
+      <figcaption data-en="BiyoKal Summit atmosphere (photo slot: ./zirve2.jpeg)">BiyoKal Zirvesi atmosferi (dosya: ./zirve2.jpeg)</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<!-- GÖRÜNÜM: ZİRVEDEN ÖNCE YAPILAN ÇALIŞMALAR (#zirve-on-calismalar) -->
+<section class="view" id="v-zirve-on-calismalar" aria-labelledby="h-zirve-on-calismalar" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="Home">Ana Sayfa</a> / <a href="#zirve" data-en="Summit">Zirve</a></p>
+  <h1 id="h-zirve-on-calismalar" tabindex="-1" data-en="Work Before the Summit">Zirveden Önce Yapılan Çalışmalar</h1>
+  <p class="lead" data-en="Academic preparation, experiment trials and organizational steps completed before the event weekend.">Etkinlik hafta sonundan önce yürütülen akademik hazırlıklar, deney denemeleri ve organizasyon adımları.</p>
+  <div class="grid">
+    <div class="card"><h3 data-en="Academic Case Design">Akademik Case Kurgusu</h3><p data-en="Drafting committee topics, background dossiers and debate rules.">Komite başlıklarının, arka plan dosyalarının ve tartışma kurallarının hazırlanması.</p></div>
+    <div class="card"><h3 data-en="Experiment Protocol Trials">Deney Protokolü Denemeleri</h3><p data-en="Testing microscope slides and lab stations prior to the summit.">Mikroskop preparatlarının ve laboratuvar istasyonlarının zirve öncesi denenmesi.</p></div>
+    <div class="card"><h3 data-en="Logistics &amp; Outreach">Lojistik ve Okul İletişimi</h3><p data-en="Coordinating schedules, rooms and inter-school invitations.">Program akışı, salon düzeni ve dış okul katılımcı koordinasyonu.</p></div>
+  </div>
+  <div class="split">
+    <!-- GÖRSEL: ./on-calisma1.jpeg → Zirve öncesi hazırlık çalışmaları fotoğrafı -->
+    <figure>
+      <img src="./on-calisma1.jpeg" alt="Zirve öncesi hazırlık çalışmaları" data-en-alt="Pre-Summit preparation work" onerror="ph(this)">
+      <figcaption data-en="Pre-Summit preparation (photo slot: ./on-calisma1.jpeg)">Zirve öncesi hazırlık (dosya: ./on-calisma1.jpeg)</figcaption>
+    </figure>
+    <div>
+      <h2 data-en="What Has Been Done So Far">Şu Ana Kadar Projeyle İlgili Yapılanlar</h2>
+      <!-- KAYIT ALANI: Yeni ilerleme maddelerini aşağıdaki <li> biçiminde kalıcı olarak ekleyebilirsiniz. -->
+      <ol class="log" id="log">
+        <li data-en="[Add your first completed milestone or progress note here]">[İlk tamamlanan hazırlık adımını veya ilerleme notunu buraya ekleyin]</li>
+      </ol>
+      <label for="log-in" data-en="Add a quick preview note">Hızlı önizleme kaydı ekle</label>
+      <div class="row">
+        <input id="log-in" type="text" style="flex:1;min-width:200px">
+        <button class="btn" id="log-add" type="button" data-en="Add entry">Kayıt ekle</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- GÖRÜNÜM: CASE'LER VE DENEYLER (#zirve-caseler-deneyler) -->
+<section class="view" id="v-zirve-caseler-deneyler" aria-labelledby="h-zirve-caseler-deneyler" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="Home">Ana Sayfa</a> / <a href="#zirve" data-en="Summit">Zirve</a></p>
+  <h1 id="h-zirve-caseler-deneyler" tabindex="-1" data-en="Cases &amp; Experiments (Two-Stage Structure)">Tartışılacak Konular ve Yapılacak Deneyler</h1>
+  <p class="lead" data-en="The Summit runs in two complementary stages: committee-based case debates as the core content, and hands-on experiments during case breaks.">Zirve birbirini tamamlayan iki aşamadan oluşur: ana içerik olarak komite tabanlı case tartışmaları ve case aralarında uygulamalı deneyler.</p>
+
+  <h2 data-en="Stage 1 · Case Discussions (Main Content)">1. Aşama · Case Tartışmaları (Ana İçerik)</h2>
+  <p data-en="Structured like a student parliament or scientific committee: participants analyze biological problems, present evidence, debate policy/ethics and draft joint resolutions.">Öğrenci parlamentosu veya bilimsel komite düzeninde işler: katılımcılar biyolojik vakaları inceler, kanıt sunar, bilimsel/etik boyutları tartışır ve ortak çözüm metinleri üretir.</p>
+  <div class="tags">
+    <span class="tag" data-en="Bioethics">Biyoetik</span>
+    <span class="tag" data-en="Ecosystems &amp; Climate">Ekosistemler ve İklim</span>
+    <span class="tag" data-en="Biotechnology &amp; Genetics">Biyoteknoloji ve Genetik</span>
+    <span class="tag" data-en="Public Health">Halk Sağlığı</span>
+    <span class="tag" data-en="Neurobiology">Nörobiyoloji</span>
+    <span class="tag" data-en="Global Life Sciences">Küresel Yaşam Bilimleri</span>
+  </div>
+  <ol class="steps">
+    <li data-en="Case Briefing: Committee chairs introduce the biological problem and data.">Vaka Sunumu: Komite başkanları biyolojik problemi ve temel verileri sunar.</li>
+    <li data-en="Position Statements: Delegations outline their scientific and ethical stance.">Pozisyon Açıklaması: Katılımcılar bilimsel ve etik yaklaşımlarını ortaya koyar.</li>
+    <li data-en="Moderated Debate &amp; Rebuttals: Evidence-backed questioning and counter-arguments.">Müzakere ve Karşı Argüman: Kanıta dayalı soru-cevap ve tartışma turları.</li>
+    <li data-en="Resolution Drafting: Committees synthesize actionable scientific proposals.">Çözüm Taslağı: Komiteler uygulanabilir bilimsel önerileri ortak metne dönüştürür.</li>
+  </ol>
+  <div class="slot"><span data-en="[Specific case titles and committee themes will be published here]">[Kesinleşen case başlıkları ve komite temaları buraya eklenecek]</span></div>
+
+  <div class="band">
+    <h2 data-en="Stage 2 · Between Cases: Experiments &amp; Microscopic Activities">2. Aşama · Case Araları: Deneyler ve Mikroskobik Faaliyetler</h2>
+    <p data-en="Between debate sessions, participants rotate through active observation and experiment stations.">Tartışma oturumları arasındaki molalarda katılımcılar aktif gözlem ve deney istasyonlarında uygulama yapar.</p>
+    <div class="grid">
+      <div class="card"><h3 data-en="Microscopic Observation">Mikroskobik Gözlem</h3><p data-en="Examining tissue sections, plant structures and prepared slides.">Doku kesitleri, bitki yapıları ve hazır preparatların incelenmesi.</p></div>
+      <div class="card"><h3 data-en="Molecular &amp; Cell Demos">Hücre ve Moleküler Uygulamalar</h3><p data-en="Accessible bench demonstrations such as DNA isolation.">DNA izolasyonu gibi erişilebilir laboratuvar gösterimleri.</p></div>
+      <div class="card"><h3 data-en="Applied Biology Stations">Uygulamalı Biyoloji İstasyonları</h3><p data-en="Interactive mini-experiments connecting theory to daily life.">Teoriyi günlük yaşamla birleştiren kısa etkileşimli deneyler.</p></div>
+    </div>
+    <div class="split">
+      <!-- GÖRSEL: ./deney1.jpeg ve ./mikroskop1.jpeg -->
+      <figure><img src="./deney1.jpeg" alt="Zirve deney istasyonu çalışması" data-en-alt="Summit experiment station" onerror="ph(this)"><figcaption data-en="Experiment station (./deney1.jpeg)">Deney istasyonu (./deney1.jpeg)</figcaption></figure>
+      <figure><img src="./mikroskop1.jpeg" alt="Zirve mikroskop çalışması" data-en-alt="Summit microscope work" onerror="ph(this)"><figcaption data-en="Microscope station (./mikroskop1.jpeg)">Mikroskop istasyonu (./mikroskop1.jpeg)</figcaption></figure>
+    </div>
+
+    <h3 data-en="Expandable Information Modules">Genişletilebilir Bilgi Modülleri</h3>
+    <details>
+      <summary data-en="AI-assisted extra notes &amp; scientific background">Yapay zekâ destekli ekstra bilgi / not alanı</summary>
+      <div><div class="slot" data-slot="ai-notes"><span data-en="[Extra scientific explanations and study guides generated with AI and verified by BiyoKal go here]">[Yapay zekâ ile hazırlanıp BiyoKal ekibi tarafından doğrulanan ek bilimsel notlar buraya eklenecek]</span></div></div>
+    </details>
+    <details>
+      <summary data-en="Lab safety &amp; station guidelines">Laboratuvar güvenliği ve istasyon kuralları</summary>
+      <div><div class="slot" data-slot="safety"><span data-en="[Station safety instructions and materials list to be added]">[İstasyon güvenlik kuralları ve malzeme listesi eklenecek]</span></div></div>
+    </details>
+    <div class="card hot" style="margin-top:1rem">
+      <h3 data-en="What Has Been Done So Far on This Project">Şu Ana Kadar Projeyle İlgili Yapılanlar</h3>
+      <p data-en="[Update this card as case dossiers and experiment stations are finalized]">[Case dosyaları ve deney istasyonları netleştikçe bu alanı güncelleyin]</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- =====================================================================
+  3. BİYOKAL KULÜBÜ ANA GÖRÜNÜMÜ (#biyokal)
+  ===================================================================== -->
+<section class="view" id="v-biyokal" aria-labelledby="h-biyokal" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="← Home">← Ana Sayfa</a></p>
+  <span class="eyebrow" data-en="Kadıköy Anadolu High School">Kadıköy Anadolu Lisesi</span>
+  <h1 id="h-biyokal" tabindex="-1" data-en="BiyoKal Club">BiyoKal Kulübü</h1>
+  <p class="lead" data-en="Our past achievements, ongoing international and local projects, annual activities and interactive educational tools.">Geçmiş çalışmalarımız, devam eden uluslararası ve yerel projelerimiz, yıl içi faaliyetlerimiz ve etkileşimli eğitim araçlarımız.</p>
+  <div class="grid" data-children="biyokal"></div>
+</div></section>
+
+<!-- GÖRÜNÜM: KULÜP ÖZETİ (#biyokal-genel) -->
+<section class="view" id="v-biyokal-genel" aria-labelledby="h-biyokal-genel" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="Home">Ana Sayfa</a> / <a href="#biyokal" data-en="BiyoKal Club">BiyoKal Kulübü</a></p>
+  <h1 id="h-biyokal-genel" tabindex="-1" data-en="Past Work &amp; Future Plans">Yaptıklarımız ve Gelecek Planlarımız</h1>
+  <div class="split">
+    <div>
+      <h2 data-en="What We Have Done So Far">Şu Ana Kadar Yaptıklarımız</h2>
+      <p data-en="Microscopic observation workshops, last year’s Science Fair project, field trips, certificate programs and hosting Japanese students in our joint science exchange.">Mikroskobik gözlem çalışmaları, geçen yıl gerçekleştirdiğimiz Bilim Şenliği projesi, saha gezileri, sertifika programları ve ortak bilim projesi kapsamında Japon öğrencileri ağırlama süreci.</p>
+      <h2 data-en="What We Will Do Next">Gelecekte Yapacaklarımız</h2>
+      <p data-en="Hosting the BiyoKal Summit around April, traveling to Japan in March 2027, advancing EthnoHerba microscope research and running this year’s seminars and fair stands.">Nisan civarında BiyoKal Zirvesi’ni düzenlemek, Mart 2027’de Japonya’ya gidiş aşamasını gerçekleştirmek, EthnoHerba mikroskop çalışmalarını ilerletmek ve yıl içi seminer/şenlik programını yürütmek.</p>
+      <div class="row">
+        <a class="btn" href="#biyokal-bu-yil" data-en="This Year’s Activities">Bu Yılki Faaliyetler</a>
+        <a class="btn alt" href="#biyokal-projeler" data-en="Featured Projects">Öne Çıkan Projeler</a>
+      </div>
+    </div>
+    <!-- GÖRSEL: ./biyokal1.jpeg -->
+    <figure>
+      <img src="./biyokal1.jpeg" alt="Kadıköy Anadolu Lisesi BiyoKal Kulübü çalışmaları" data-en-alt="Kadıköy Anadolu High School BiyoKal Club work" onerror="ph(this)">
+      <figcaption data-en="BiyoKal Club archive (./biyokal1.jpeg)">BiyoKal Kulübü arşivi (./biyokal1.jpeg)</figcaption>
+    </figure>
+  </div>
+  <div class="split">
+    <figure><img src="./bilim-senligi1.jpeg" alt="Geçen yılki Bilim Şenliği çalışması" data-en-alt="Last year’s Science Fair work" onerror="ph(this)"><figcaption data-en="Science Fair (./bilim-senligi1.jpeg)">Bilim Şenliği (./bilim-senligi1.jpeg)</figcaption></figure>
+    <figure><img src="./gezi1.jpeg" alt="BiyoKal saha ve botanik gezisi" data-en-alt="BiyoKal field and botanical trip" onerror="ph(this)"><figcaption data-en="Field trips (./gezi1.jpeg)">Kulüp gezileri (./gezi1.jpeg)</figcaption></figure>
+  </div>
+</div></section>
+
+<!-- GÖRÜNÜM: BU YILKİ KULÜP FAALİYETLERİ (#biyokal-bu-yil) -->
+<section class="view" id="v-biyokal-bu-yil" aria-labelledby="h-biyokal-bu-yil" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="Home">Ana Sayfa</a> / <a href="#biyokal" data-en="BiyoKal Club">BiyoKal Kulübü</a></p>
+  <h1 id="h-biyokal-bu-yil" tabindex="-1" data-en="This Year’s Club Activities">Bu Yılki Kulüp Faaliyetleri</h1>
+  <p class="lead" data-en="Club-wide activity areas planned across the academic year, filterable by category.">Akademik yıl boyunca kulüp bazında planlanan tüm çalışma başlıkları.</p>
+  <div class="filters" id="filters" role="group" aria-label="Kategori filtresi" data-en-label="Category filter"></div>
+  <div class="grid" id="acts" aria-live="polite"></div>
+</div></section>
+
+<!-- GÖRÜNÜM: ÖNE ÇIKAN PROJELER (#biyokal-projeler) -->
+<section class="view" id="v-biyokal-projeler" aria-labelledby="h-biyokal-projeler" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="Home">Ana Sayfa</a> / <a href="#biyokal" data-en="BiyoKal Club">BiyoKal Kulübü</a></p>
+  <h1 id="h-biyokal-projeler" tabindex="-1" data-en="Featured Projects &amp; Research">Öne Çıkan Projeler ve Çalışmalar</h1>
+  <div class="split">
+    <article class="card">
+      <h3 data-en="Microscopic Activities">Mikroskobik Faaliyetler</h3>
+      <p data-en="Ongoing slide preparation, cellular observation and laboratory microscopy sessions.">Devam eden preparat hazırlama, hücresel gözlem ve laboratuvar mikroskopi çalışmaları.</p>
+      <img src="./mikroskop1.jpeg" alt="Mikroskobik faaliyetler" data-en-alt="Microscopic activities" onerror="ph(this)">
+    </article>
+    <article class="card hot">
+      <h3 data-en="Türkiye–Japan International Joint Science Project">Türkiye – Japonya Uluslararası Ortak Bilim Projesi</h3>
+      <p data-en="An ongoing bilateral science project with Ritsumeikan Keisho. After hosting Japanese students in Türkiye, we are now preparing for the Japan travel phase (5–18 March 2027 · Seoul, Sapporo, Kyoto, Tokyo).">Ritsumeikan Keisho ortaklığıyla devam eden uluslararası bilim projesi. Önceki aşamada Japon öğrencileri ağırladıktan sonra şimdi Japonya’ya gidiş aşamasına hazırlanıyoruz (5–18 Mart 2027 · Seul, Sapporo, Kyoto, Tokyo).</p>
+      <img src="./japonya1.jpeg" alt="Türkiye–Japonya ortak bilim projesi" data-en-alt="Türkiye–Japan joint science project" onerror="ph(this)">
+    </article>
+    <article class="card">
+      <h3 data-en="EthnoHerba Project">EthnoHerba Projesi</h3>
+      <p data-en="Active research project focusing on medicinal and aromatic plants supported by microscopic analyses.">Tıbbi ve aromatik bitkiler üzerine yürütülen ve mikroskobik incelemelerle desteklenen aktif proje çalışması.</p>
+      <img src="./ethnoherba1.jpeg" alt="EthnoHerba mikroskop çalışması" data-en-alt="EthnoHerba microscope study" onerror="ph(this)">
+    </article>
+    <article class="card">
+      <h3 data-en="Science Fair &amp; Past Milestones">Bilim Şenliği ve Geçmiş Çalışmalar</h3>
+      <p data-en="Building on last year’s Science Fair project with expanded stands in biochemistry, cardiology, neurology and biophysics.">Geçen yıl düzenlenen Bilim Şenliği projesinin deneyimiyle bu yıl biyokimya, kardiyoloji, nöroloji ve biyofizik stantlarıyla genişleyen çalışma.</p>
+      <img src="./bilim-senligi1.jpeg" alt="Bilim Şenliği projesi" data-en-alt="Science Fair project" onerror="ph(this)">
+    </article>
+  </div>
+</div></section>
+
+<!-- GÖRÜNÜM: MİKROSKOP DEDEKTİFLİK OYUNU (#biyokal-mikroskop-oyunu) -->
+<section class="view" id="v-biyokal-mikroskop-oyunu" aria-labelledby="h-biyokal-mikroskop-oyunu" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="Home">Ana Sayfa</a> / <a href="#biyokal" data-en="BiyoKal Club">BiyoKal Kulübü</a></p>
+  <h1 id="h-biyokal-mikroskop-oyunu" tabindex="-1" data-en="Microscope Detective Game">Mikroskop Dedektiflik Oyunu</h1>
+  <p class="lead" data-en="An interactive microscopy game created for our Türkiye–Japan joint science project.">Türkiye – Japonya ortak bilim projesi kapsamında geliştirilen etkileşimli mikroskop oyunu.</p>
+  <div class="split">
+    <figure>
+      <!-- GÖRSEL: ./oyun-onizleme1.jpeg (oyunun kendi varlıkları ./oyun/ klasöründe tutulur) -->
+      <img src="./oyun-onizleme1.jpeg" alt="Mikroskop Dedektiflik Oyunu önizlemesi" data-en-alt="Microscope Detective Game preview" onerror="ph(this)">
+      <figcaption data-en="Game preview (./oyun-onizleme1.jpeg)">Oyun önizlemesi (./oyun-onizleme1.jpeg)</figcaption>
+    </figure>
+    <div>
+      <!-- OYUN ENTEGRASYON ALANI:
+           Hazır oyun dosyalarınızı ./oyun/ klasörüne koyun (ör. ./oyun/index.html)
+           ve oyun içi görselleri oyun- önekiyle isimlendirin ki ana site görselleriyle çakışmasın. -->
+      <div id="game-root" data-game-root data-src="./oyun/index.html" class="slot">
+        <p data-en="[Ready for integration: place the game files inside ./oyun/index.html and launch below.]">[Entegrasyona hazır: oyun dosyalarını ./oyun/index.html olarak ekleyin ve aşağıdan başlatın.]</p>
+        <button class="btn" id="game-load" type="button" data-en="Launch Game">Oyunu Başlat</button>
+      </div>
+      <p style="margin-top:1rem" data-en="Asset isolation note: keep game images inside ./oyun/ with the oyun- prefix so filenames never collide with main site photos.">Dosya çakışma önlemi: oyun görsellerini ./oyun/ klasöründe ve oyun- önekiyle tutun; ana site fotoğraflarıyla isim çakışması yaşanmaz.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- =====================================================================
+  4. EKSTRA BÖLÜMLER: DUYURULAR VE SSS
+  ===================================================================== -->
+<section class="view" id="v-duyurular" aria-labelledby="h-duyurular" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="← Home">← Ana Sayfa</a></p>
+  <h1 id="h-duyurular" tabindex="-1" data-en="Announcements &amp; Upcoming Events">Duyurular ve Yaklaşan Etkinlikler</h1>
+  <div class="split">
+    <div>
+      <article class="card hot">
+        <h3 data-en="Food Safety and Health Seminar">Gıda Güvenliği ve Sağlık Etkinliği</h3>
+        <p data-en="Speaker: Erdem Öner (Food Engineer and Food Safety Specialist) · Wednesday, 16.12.2026 · 11.00 · School Conference Hall.">Konuşmacı: Erdem Öner (Gıda Mühendisi ve Gıda Güvenliği Uzmanı) · 16.12.2026 Çarşamba · Saat 11.00 · Okul Konferans Salonu.</p>
+      </article>
+      <article class="card" style="margin-top:1rem">
+        <h3 data-en="BiyoKal Summit Date">BiyoKal Zirvesi Tarihi</h3>
+        <p data-en="Planned for a weekend around April at our school. Exact dates and updates will be announced here.">Nisan ayı civarında bir hafta sonu okulumuzda planlanmaktadır. Kesin tarih ve güncellemeler burada duyurulacaktır.</p>
+      </article>
+      <article class="card" style="margin-top:1rem">
+        <h3 data-en="Türkiye–Japan Project Travel Phase">Türkiye – Japonya Projesi Gidiş Aşaması</h3>
+        <p data-en="5–18 March 2027 · Route: Seoul, Sapporo, Kyoto, Tokyo.">5–18 Mart 2027 · Rota: Seul, Sapporo, Kyoto, Tokyo.</p>
+      </article>
+      <p style="margin-top:1rem"><strong data-en="Official Contact:">Resmî İletişim:</strong> <span data-en="[Contact / Advisor Info To Be Added]">[İletişim / Danışman Bilgisi Eklenecek]</span></p>
+    </div>
+    <!-- GÖRSEL: ./gida-guvenligi.jpeg -->
+    <figure>
+      <img src="./gida-guvenligi.jpeg" alt="Gıda Güvenliği ve Sağlık etkinliği afişi" data-en-alt="Food Safety and Health event poster" onerror="ph(this)">
+      <figcaption data-en="Event visual (./gida-guvenligi.jpeg)">Etkinlik görseli (./gida-guvenligi.jpeg)</figcaption>
+    </figure>
+  </div>
+</div></section>
+
+<section class="view" id="v-sss" aria-labelledby="h-sss" hidden><div class="wrap">
+  <p class="crumb"><a href="#anasayfa" data-en="← Home">← Ana Sayfa</a></p>
+  <h1 id="h-sss" tabindex="-1" data-en="Frequently Asked Questions">Sık Sorulan Sorular</h1>
+  <details><summary data-en="When and where will the BiyoKal Summit take place?">BiyoKal Zirvesi ne zaman ve nerede yapılacak?</summary><div><p data-en="It is planned for a weekend around April at Kadıköy Anadolu High School. Exact dates will be posted under Announcements.">Nisan ayı civarında bir hafta sonu Kadıköy Anadolu Lisesi’nde planlanmaktadır. Kesin tarih Duyurular bölümünde paylaşılacaktır.</p></div></details>
+  <details><summary data-en="Can students from other high schools participate?">Farklı liselerden öğrenciler katılabilir mi?</summary><div><p data-en="Yes. The Summit is specifically designed with visiting high school students as a primary audience alongside our own students.">Evet. Zirve, kendi okulumuzun öğrencilerinin yanı sıra ağırlıklı olarak farklı okullardan gelecek öğrenciler için kurgulanmıştır.</p></div></details>
+  <details><summary data-en="How are Summit sessions structured?">Zirve oturumları nasıl işleyecek?</summary><div><p data-en="Sessions alternate between committee-style biological case debates and hands-on laboratory/microscope breaks.">Oturumlar komite düzenindeki biyolojik vaka (case) tartışmaları ile aralardaki uygulamalı deney ve mikroskop istasyonlarından oluşur.</p></div></details>
+  <details><summary data-en="How can I contact the organizing team?">Organizasyon ekibiyle nasıl iletişime geçebilirim?</summary><div><p data-en="[Contact / Advisor Info To Be Added]">[İletişim / Danışman Bilgisi Eklenecek]</p></div></details>
+</div></section>
+
+</main>
+
+<!-- ============ ALTBİLGİ ============ -->
+<footer>
+  <div class="wrap">
+    <div>
+      <p><strong>Kadıköy Anadolu Lisesi</strong></p>
+      <p>BiyoKal <span data-en="Club &amp; Biology Summit">Kulübü ve Biyoloji Zirvesi</span></p>
+    </div>
+    <div>
+      <p><strong data-en="Contact">İletişim</strong></p>
+      <p data-en="[Contact / Advisor Info To Be Added]">[İletişim / Danışman Bilgisi Eklenecek]</p>
+    </div>
+    <div>
+      <p><a href="#anasayfa" data-en="Home">Ana Sayfa</a> · <a href="#zirve" data-en="Summit">Zirve</a> · <a href="#biyokal" data-en="BiyoKal Club">BiyoKal Kulübü</a></p>
+      <p><a href="#duyurular" data-en="Announcements">Duyurular</a> · <a href="#sss" data-en="FAQ">SSS</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   BÖLÜM A · VERİ YAPISI (SAYFALAR VE YIL İÇİ FAALİYETLER)
+   ===================================================================== */
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const store=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+
+/* [id, TR başlık, EN başlık, üst grup, TR kısa açıklama, EN kısa açıklama] */
+const ROUTES=[
+ ['anasayfa','Ana Sayfa','Home','','',''],
+ ['zirve','Zirve','BiyoKal Summit','top','Amaç, ön çalışmalar, case tartışmaları ve deneyler.','Purpose, pre-work, case debates and experiments.'],
+ ['zirve-hakkinda','Zirve Hakkında','About the Summit','zirve','Amaç, Nisan hafta sonu kurgusu ve işleyiş.','Purpose, April weekend format and flow.'],
+ ['zirve-on-calismalar','Zirveden Önce Yapılan Çalışmalar','Work Before the Summit','zirve','Hazırlıklar, pilot deneyler ve ilerleme kaydı.','Preparations, pilot runs and progress log.'],
+ ['zirve-caseler-deneyler','Case’ler ve Deneyler','Cases & Experiments','zirve','İki aşamalı parlamento/komite ve deney kurgusu.','Two-stage committee debate and experiment structure.'],
+ ['biyokal','BiyoKal Kulübü','BiyoKal Club','top','Kulüp geçmişi, yıllık faaliyetler, projeler ve oyun.','Club history, annual activities, projects and game.'],
+ ['biyokal-genel','Yaptıklarımız ve Planlarımız','Past Work & Future Plans','biyokal','Kulübün geçmişi ve gelecek hedefleri.','What we have done and what comes next.'],
+ ['biyokal-bu-yil','Bu Yılki Kulüp Faaliyetleri','This Year’s Activities','biyokal','Kategoriye göre filtrelenebilir kulüp çalışmaları.','Filterable list of club-wide activities.'],
+ ['biyokal-projeler','Öne Çıkan Projeler','Featured Projects','biyokal','Japonya ortak projesi, EthnoHerba, mikroskop ve Bilim Şenliği.','Japan joint project, EthnoHerba, microscopy and Science Fair.'],
+ ['biyokal-mikroskop-oyunu','Mikroskop Dedektiflik Oyunu','Microscope Detective Game','biyokal','Türkiye–Japonya projesi kapsamında geliştirilen oyun.','Interactive game from the Türkiye–Japan project.'],
+ ['duyurular','Duyurular','Announcements','top','Gıda Güvenliği etkinliği, Zirve tarihi ve Japonya takvimi.','Food Safety seminar, Summit dates and Japan schedule.'],
+ ['sss','SSS','FAQ','top','Katılım ve işleyiş hakkında sık sorulan sorular.','Frequently asked questions about participation.']
+];
+const lbl=(tr,en)=>`<span data-en="${en}">${tr}</span>`;
+
+/* Kişi isimleri hariç tutularak kulüp bazında yıl içi faaliyetler */
+const ACTIVITIES=[
+ ['bitki','Tıbbi ve Aromatik Bitkiler','Medicinal & Aromatic Plants',
+  'Nörolojik odaklı bilimsel sunum|Dijital planlama|Atölye çalışmaları|Pano, poster ve dergi işleri|Sergi|Genel derleme ve sunum|Büyük konferans',
+  'Neurology-focused scientific presentation|Digital planning|Workshops|Board, poster and magazine work|Exhibition|General compilation and presentation|Major conference'],
+ ['senlik','Bilim Şenliği','Science Fair',
+  'Mikroskop çalışmaları|Kardiyoloji çalışması|Konferans organizasyonu|Biyokimya standı|Nöroloji standı|Oyun tasarımı ve etkinliği|Panel organizasyonu|Biyofizik çalışması',
+  'Microscope work|Cardiology study|Conference organization|Biochemistry stand|Neurology stand|Game design and activity|Panel organization|Biophysics study'],
+ ['gezi','Geziler','Field Trips',
+  'Saint Joseph gezisi|Botanik Bahçesi gezisi|Mantar gezisi',
+  'Saint Joseph trip|Botanical Garden trip|Mushroom field trip'],
+ ['ozel','Ayrı / Özel Çalışmalar','Special Projects',
+  'Sertifikalar ve grup süreci|İlk yardım sertifikası programı|Enzimatik dönüşüm proje çalışması|Özel danışmanlı proje çalışması|biyoAI (biyoloji ve yapay zekâ) üniversite paneli',
+  'Certificates and group process|First aid certificate program|Enzymatic conversion project|Specially advised research project|biyoAI (biology & AI) university panel'],
+ ['gida','Gıda Güvenliği ve Sağlık Etkinliği','Food Safety & Health Seminar',
+  'Konuşmacı: Erdem Öner (Gıda Mühendisi ve Gıda Güvenliği Uzmanı)|16.12.2026 Çarşamba · Saat 11.00|Okul Konferans Salonu',
+  'Speaker: Erdem Öner (Food Engineer & Food Safety Specialist)|Wednesday, 16.12.2026 · 11.00|School Conference Hall'],
+ ['zirve','BiyoKal Zirvesi Organizasyonu','BiyoKal Summit Organization',
+  'Yılın öne çıkan zirve organizasyonu|Nisan civarı, hafta sonu, okulda|Case tartışmaları ve deney istasyonları',
+  'Flagship annual summit organization|Around April, weekend, at school|Case debates and experiment stations']
+];
+
+/* =====================================================================
+   BÖLÜM B · DİNAMİK MENÜ VE KART ÜRETİMİ
+   ===================================================================== */
+function buildNav(){
+  const li=r=>`<li><a href="#${r[0]}" data-route="${r[0]}">${lbl(r[1],r[2])}</a>`;
+  $('#drawer-nav').innerHTML='<ul>'+ROUTES.filter(r=>r[3]===''||r[3]==='top').map(r=>{
+    const kids=ROUTES.filter(k=>k[3]===r[0]);
+    return li(r)+(kids.length?'<ul>'+kids.map(li).map(x=>x+'</li>').join('')+'</ul>':'')+'</li>';
+  }).join('')+'</ul>';
+}
+function buildHubs(){
+  $$('[data-children]').forEach(box=>{
+    const p=box.dataset.children;
+    box.innerHTML=ROUTES.filter(r=>r[3]===p).map(r=>`<a class="card" href="#${r[0]}"><h3>${lbl(r[1],r[2])}</h3><p>${lbl(r[4],r[5])}</p></a>`).join('');
+  });
+}
+function buildActivities(){
+  const f=$('#filters'), box=$('#acts');
+  f.innerHTML=`<button type="button" data-f="all" aria-pressed="true">${lbl('Tümü','All')}</button>`+
+    ACTIVITIES.map(a=>`<button type="button" data-f="${a[0]}" aria-pressed="false">${lbl(a[1],a[2])}</button>`).join('');
+  box.innerHTML=ACTIVITIES.map(a=>{
+    const tr=a[3].split('|'), en=a[4].split('|');
+    return `<article class="card${a[0]==='gida'?' hot':''}" data-cat="${a[0]}"><h3>${lbl(a[1],a[2])}</h3><ul>${tr.map((t,i)=>`<li>${lbl(t,en[i])}</li>`).join('')}</ul></article>`;
+  }).join('');
+  f.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b)return;
+    $$('button',f).forEach(x=>x.setAttribute('aria-pressed',x===b));
+    $$('.card',box).forEach(c=>{
+      const show=b.dataset.f==='all'||c.dataset.cat===b.dataset.f;
+      c.hidden=!show;
+      if(show){c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+    });
+  });
+}
+
+/* =====================================================================
+   BÖLÜM C · İKİ DİLLİLİK (TR / EN)
+   ===================================================================== */
+function applyLang(l){
+  const isEn=l==='en';
+  document.documentElement.lang=l;
+  $$('[data-en]').forEach(e=>{
+    if(!('tr' in e.dataset)) e.dataset.tr=e.innerHTML;
+    e.innerHTML=isEn?e.dataset.en:e.dataset.tr;
+  });
+  [['alt','alt'],['label','aria-label'],['ph','placeholder']].forEach(([k,attr])=>{
+    $$('[data-en-'+k+']').forEach(e=>{
+      const key='tr'+k[0].toUpperCase()+k.slice(1);
+      if(!e.dataset[key]) e.dataset[key]=e.getAttribute(attr)||'';
+      e.setAttribute(attr,isEn?e.getAttribute('data-en-'+k):e.dataset[key]);
+    });
+  });
+  $$('.ph').forEach(p=>{
+    const lblText=isEn?p.getAttribute('data-en-label'):p.getAttribute('data-tr-label');
+    if(lblText)p.setAttribute('aria-label',lblText);
+    const sp=p.querySelector('span'), sm=p.querySelector('small');
+    if(sp)sp.textContent=isEn?sp.dataset.en:sp.dataset.tr;
+    if(sm)sm.textContent=isEn?sm.dataset.en:sm.dataset.tr;
+  });
+  const gf=$('iframe.game');
+  if(gf)gf.title=isEn?'Microscope Detective Game':'Mikroskop Dedektiflik Oyunu';
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
+  $('#menu-btn').setAttribute('aria-label',isEn?'Open menu':'Menüyü aç');
+  try{localStorage.setItem('lang',l)}catch(e){}
+  setTitle();
+}
+function setTitle(){
+  const v=$('.view:not([hidden]) h1');
+  if(v)document.title=v.textContent+' · BiyoKal';
+}
+
+/* =====================================================================
+   BÖLÜM D · HASH YÖNLENDİRME (SAYFA GEÇİŞLERİ)
+   ===================================================================== */
+let first=true;
+function route(){
+  let id=(location.hash||'#anasayfa').slice(1);
+  if(!$('#v-'+id))id='anasayfa';
+  $$('.view').forEach(v=>v.hidden=v.id!=='v-'+id);
+  $$('#drawer-nav a').forEach(a=>a.dataset.route===id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  closeDrawer(false);
+  setTitle();
+  window.scrollTo(0,0);
+  if(!first)$('#h-'+id).focus({preventScroll:true});
+  first=false;
+}
+
+/* =====================================================================
+   BÖLÜM E · ERİŞİLEBİLİR KENAR MENÜ (DRAWER)
+   ===================================================================== */
+const drawer=$('#drawer'), scrim=$('#scrim'), mbtn=$('#menu-btn');
+function openDrawer(){
+  drawer.inert=false;
+  drawer.classList.add('open');
+  scrim.hidden=false;
+  mbtn.setAttribute('aria-expanded','true');
+  $('#menu-close').focus();
+}
+function closeDrawer(ret=true){
+  if(!drawer.classList.contains('open'))return;
+  drawer.classList.remove('open');
+  drawer.inert=true;
+  scrim.hidden=true;
+  mbtn.setAttribute('aria-expanded','false');
+  if(ret)mbtn.focus();
+}
+mbtn.onclick=()=>drawer.classList.contains('open')?closeDrawer():openDrawer();
+$('#menu-close').onclick=()=>closeDrawer();
+scrim.onclick=()=>closeDrawer();
+document.addEventListener('keydown',e=>{
+  if(!drawer.classList.contains('open'))return;
+  if(e.key==='Escape')closeDrawer();
+  if(e.key==='Tab'){
+    const f=$$('a,button',drawer);
+    const a=f[0], z=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}
+    else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}
+  }
+});
+
+/* =====================================================================
+   BÖLÜM F · İLERLEME GÜNLÜĞÜ VE OYUN YÜKLEYİCİ
+   ===================================================================== */
+$('#log-add').onclick=()=>{
+  const i=$('#log-in');
+  if(!i.value.trim())return;
+  const li=document.createElement('li');
+  li.textContent=i.value.trim();
+  $('#log').appendChild(li);
+  i.value='';
+};
+
+$('#game-load').onclick=()=>{
+  const r=$('#game-root'), f=document.createElement('iframe'), en=document.documentElement.lang==='en';
+  f.className='game';
+  f.src=r.dataset.src;
+  f.title=en?'Microscope Detective Game':'Mikroskop Dedektiflik Oyunu';
+  f.setAttribute('loading','lazy');
+  r.replaceChildren(f);
+  r.className='';
+};
+
+/* =====================================================================
+   BÖLÜM G · BAŞLATMA
+   ===================================================================== */
+buildNav();
+buildHubs();
+buildActivities();
+$$('[data-lang]').forEach(b=>b.onclick=()=>applyLang(b.dataset.lang));
+window.addEventListener('hashchange',route);
+applyLang(store('lang')==='en'?'en':'tr');
+route();
+$$('img[onerror]').forEach(i=>{if(i.complete&&i.naturalWidth===0)ph(i)});
+</script>
+</body>
+</html>
