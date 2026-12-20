@@ -44,8 +44,8 @@ export const HERO_SPECIMENS = [
     index: '01',
     label: 'BOTANİK DOKU',
     caption: 'İmleci yaprak yüzeyi üzerinde gezdirdiğinde altındaki hücresel mikroskopi katmanı görünür.',
-    baseImage: '/images/hero-botanical-macro.jpg',
-    revealImage: '/images/hero-botanical-micro.jpg',
+    baseImage: './images/hero-botanical-macro.jpg',
+    revealImage: './images/hero-botanical-micro.jpg',
     metaRight: 'Makro → Mikroskobik Kesit',
   },
   {
@@ -53,8 +53,8 @@ export const HERO_SPECIMENS = [
     index: '02',
     label: 'HERBARYUM & SERGİ',
     caption: 'EthnoHerba ortak çalışmasında preparat incelemeleri ve 24 Aralık sergisi için hazırlıklar sürüyor.',
-    baseImage: '/images/lab-microscopy.jpg',
-    revealImage: '/images/hero-botanical-micro.jpg',
+    baseImage: './images/lab-microscopy.jpg',
+    revealImage: './images/hero-botanical-micro.jpg',
     metaRight: 'EthnoHerba • 24 Aralık',
   },
   {
@@ -62,8 +62,8 @@ export const HERO_SPECIMENS = [
     index: '03',
     label: 'SAHA & EKOLOJİ',
     caption: 'Kadıköy Anadolu Lisesi laboratuvarlarından botanik bahçelerine ve doğa gözlem rotalarına.',
-    baseImage: '/images/botanic-garden.jpg',
-    revealImage: '/images/field-fungi-forest.jpg',
+    baseImage: './images/botanic-garden.jpg',
+    revealImage: './images/field-fungi-forest.jpg',
     metaRight: 'Kadıköy Anadolu Lisesi',
   },
 ];
@@ -116,7 +116,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     location: 'Kadıköy Anadolu Lisesi',
     summary:
       'BiyoKal’ın bu dönemki en kapsamlı organizasyonu: seçilmiş biyoloji konularında derinlemesine oturumlar, gerçek yaşam senaryoları üzerinden case (vaka) tartışmaları ve oturum aralarında katılımcıların doğrudan gözlem yapabileceği deneyler.',
-    image: '/images/zirve-lab.jpg',
+    image: './images/zirve-lab.jpg',
     imageAlt: 'Kadıköy Anadolu Lisesi Biyoloji Zirvesi laboratuvar masası ve mikroskop',
     tags: ['Case Tartışması', 'Deney Araları', 'Konu Oturumları'],
     cursorMode: 'zirve',
@@ -132,7 +132,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     location: 'Seul • Sapporo • Kyoto • Tokyo',
     summary:
       'Japon öğrencilerin Türkiye’de ağırlanması ve ortak etkinliklerin gerçekleştirildiği Türkiye aşaması tamamlandı. Şimdi Türk öğrenciler 5 – 18 Mart 2027 tarihleri arasında Japonya’ya giderek Ritsumeikan Keisho öğrencileriyle 7 günlük ortak bilim projesine ve kültürel keşif programına katılacak.',
-    image: '/images/japonya-botanical.jpg',
+    image: './images/japonya-botanical.jpg',
     imageAlt: 'Japonya botanik bahçesi ve orman dokulu geleneksel geçit',
     tags: ['Ritsumeikan Keisho', '7 Günlük Lab', 'Kültürel Keşif'],
     cursorMode: 'card',
@@ -152,7 +152,7 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     location: 'Kadıköy Anadolu Lisesi',
     summary:
       'EthnoHerba ile birlikte yürütülen ortak çalışmada mikroskobik işlemler, preparat hazırlama ve incelemeleri ile bitkiler üzerine uygulamalı gözlemler gerçekleştiriliyor. Süreçte üretilen çalışmalar 24 Aralık’ta Kadıköy Anadolu Lisesi’nde sergilenecek.',
-    image: '/images/lab-microscopy.jpg',
+    image: './images/lab-microscopy.jpg',
     imageAlt: 'EthnoHerba çalışması için mikroskop altında bitki preparat incelemesi',
     tags: ['Mikroskobik İşlemler', 'Preparat İncelemesi', '24 Aralık Sergisi'],
     cursorMode: 'botanical',
@@ -166,8 +166,8 @@ export const ZIRVE_CONTENT = {
   lead: 'BiyoKal’ın planladığı en kapsamlı bilimsel buluşma olan Biyoloji Zirvesi; seçilmiş biyoloji başlıklarını, gerçek vaka (case) tartışmalarını ve oturum aralarında gerçekleştirilen uygulamalı deneyleri tek bir gün içinde buluşturuyor.',
   location: 'Kadıköy Anadolu Lisesi',
   status: 'Yaklaşan Büyük Proje • Ön Çalışmalar Sürüyor',
-  heroImage: '/images/zirve-lab.jpg',
-  secondaryImage: '/images/science-fair-bench.jpg',
+  heroImage: './images/zirve-lab.jpg',
+  secondaryImage: './images/science-fair-bench.jpg',
   pillars: [
     {
       index: '01',
@@ -251,7 +251,7 @@ export const JAPONYA_CONTENT = {
   subtitle: 'Türkiye – Japonya Uluslararası Ortak Bilim Projesi',
   dateRange: '5 – 18 Mart 2027',
   partnerSchool: 'Ritsumeikan Keisho',
-  heroImage: '/images/japonya-botanical.jpg',
+  heroImage: './images/japonya-botanical.jpg',
   phaseSummary: {
     completedTitle: 'Tamamlanan Aşama — Türkiye Ayağı',
     completedBody:
@@ -290,9 +290,9 @@ export const ETHNOHERBA_CONTENT = {
   exhibitionDate: '24 Aralık',
   location: 'Kadıköy Anadolu Lisesi',
   lead: 'EthnoHerba ile yürütülen ortak çalışmada bitki dokuları yakından inceleniyor; mikroskobik işlemler, preparat hazırlama ve gözlem pratikleri üzerinden bilimsel bir sergi ortaya konuyor.',
-  heroImage: '/images/lab-microscopy.jpg',
-  secondaryImage: '/images/hero-botanical-micro.jpg',
-  tertiaryImage: '/images/hero-botanical-macro.jpg',
+  heroImage: './images/lab-microscopy.jpg',
+  secondaryImage: './images/hero-botanical-micro.jpg',
+  tertiaryImage: './images/hero-botanical-macro.jpg',
   focusAreas: [
     {
       index: '01',
@@ -321,7 +321,7 @@ export const PLAN_GROUPS: PlanGroup[] = [
     category: 'Tıbbi Aromatik Bitkiler',
     summary:
       'Nörolojik odaklı bilimsel sunumdan 4 haftalık atölyelere, yayın materyallerinden sergiye ve İl/İlçe MEM katılımlı büyük konferansa uzanan çok aşamalı botanik programı.',
-    image: '/images/hero-botanical-macro.jpg',
+    image: './images/hero-botanical-macro.jpg',
     imageAlt: 'Tıbbi ve aromatik yaprak dokuları, eğrelti otu ve okaliptüs',
     location: 'Kadıköy Anadolu Lisesi',
     items: [
@@ -369,7 +369,7 @@ export const PLAN_GROUPS: PlanGroup[] = [
     category: 'Bilim Şenliği',
     summary:
       'Mikroskop stantlarından kardiyoloji, biyokimya, nöroloji ve biyofizik gösterimlerine; interaktif biyoloji oyunundan panel ve konferanslara kadar geniş yelpazeli şenlik içeriği.',
-    image: '/images/science-fair-bench.jpg',
+    image: './images/science-fair-bench.jpg',
     imageAlt: 'Bilim şenliği için hazırlanan deney tüpleri, klorofil özütü ve cam laboratuvar malzemeleri',
     location: 'Kadıköy Anadolu Lisesi',
     items: [
@@ -421,7 +421,7 @@ export const PLAN_GROUPS: PlanGroup[] = [
     category: 'Geziler',
     summary:
       'Sınıf ve laboratuvar duvarlarının ötesinde bitki türleri, mantar ekosistemleri ve kültürel bilim mirasını yerinde incelemeye odaklanan saha gezileri.',
-    image: '/images/field-fungi-forest.jpg',
+    image: './images/field-fungi-forest.jpg',
     imageAlt: 'Orman zemininde yosun ve yabani mantar gözlemi',
     location: 'Saha Çalışması — İstanbul (BiyoKal / Kadıköy Anadolu Lisesi)',
     items: [
@@ -448,7 +448,7 @@ export const PLAN_GROUPS: PlanGroup[] = [
     category: 'Ayrı / Özel Çalışmalar',
     summary:
       'Sertifikasyon, ilk yardım eğitimi, enzimatik dönüşüm laboratuvar araştırması, özel danışmanlıklı proje süreci ve BioAI odaklı üniversite paneli.',
-    image: '/images/lab-microscopy.jpg',
+    image: './images/lab-microscopy.jpg',
     imageAlt: 'Özel laboratuvar ve mikroskopi çalışması',
     location: 'Kadıköy Anadolu Lisesi',
     items: [
@@ -497,7 +497,7 @@ export const PAST_WORKS: PastWorkItem[] = [
       'Tarih & Saat: 16.12.2026 Çarşamba, saat 11.00',
       'Mekân: Okul Konferans Salonu, Kadıköy Anadolu Lisesi',
     ],
-    image: '/images/botanic-garden.jpg',
+    image: './images/botanic-garden.jpg',
     imageAlt: 'Gıda güvenliği ve doğal bitki ekosistemini temsil eden sera görünümü',
     highlight: true,
   },
@@ -517,7 +517,7 @@ export const PAST_WORKS: PastWorkItem[] = [
       'Fizik deneyleri ve öğrenci katılımı',
       'Etkinliğe ait fotoğraflar arşivde bulunuyor',
     ],
-    image: '/images/science-fair-bench.jpg',
+    image: './images/science-fair-bench.jpg',
     imageAlt: 'Bilim şenliği laboratuvar deney ekipmanları',
   },
   {
@@ -534,7 +534,7 @@ export const PAST_WORKS: PastWorkItem[] = [
       'Ortak gezi, tanıtım ve bilim etkinlikleri',
       'Sıradaki aşama: 5 – 18 Mart 2027 Japonya gezisi',
     ],
-    image: '/images/japonya-botanical.jpg',
+    image: './images/japonya-botanical.jpg',
     imageAlt: 'Türkiye ve Japonya ortak projesi botanik görsel',
   },
   {
@@ -551,7 +551,7 @@ export const PAST_WORKS: PastWorkItem[] = [
       'Oyunlaştırma ve biyolojik çıkarım temelli senaryolar',
       'Farklı etkinlik ve eğitim alanlarında da kullanılabilir yapıda',
     ],
-    image: '/images/hero-botanical-micro.jpg',
+    image: './images/hero-botanical-micro.jpg',
     imageAlt: 'Hücresel mikroskopi dokusu ve BiyoDedektif temsili görsel',
     externalUrl: SITE_META.bioDedektifUrl,
     externalLabel: 'Oyuna Git',
@@ -569,7 +569,7 @@ export const PAST_WORKS: PastWorkItem[] = [
       'Mikroskobik bitki kesit ve preparat çalışmaları',
       'Sergi ve Zirve ara deneylerinin ön denemeleri',
     ],
-    image: '/images/lab-microscopy.jpg',
+    image: './images/lab-microscopy.jpg',
     imageAlt: 'Mikroskop objektifi altında bitki preparatı incelemesi',
   },
 ];
@@ -577,7 +577,7 @@ export const PAST_WORKS: PastWorkItem[] = [
 export const ABOUT_CONTENT = {
   eyebrow: 'Kadıköy Anadolu Lisesi Biyoloji Kulübü',
   title: 'Öğrencilerin yürüttüğü, deneyle ve gözlemle yaşayan bir biyoloji kulübü.',
-  heroImage: '/images/botanic-garden.jpg',
+  heroImage: './images/botanic-garden.jpg',
   paragraphs: [
     'BiyoKal, Kadıköy Anadolu Lisesi bünyesinde faaliyet gösteren bir biyoloji kulübüdür. Bir süredir sakin seyreden kulüp çalışmalarını yeniden aktif hale getirerek yalnızca teori okuyan değil; laboratuvarda preparat hazırlayan, mikroskop başında gözlem yapan, sahaya çıkan ve öğrendiklerini okul ortamında paylaşan üretken bir yapı kurduk.',
     'Bugün elimizde halihazırda devam eden, takvimi belirlenmiş ve çok yönlü projeler bulunuyor. EthnoHerba ile yürüttüğümüz mikroskobik bitki incelemeleri 24 Aralık’taki sergiye doğru ilerliyor; Türkiye–Japonya Uluslararası Ortak Bilim Projesi’nin Türkiye aşaması tamamlandığı için çalışmalarımız 5–18 Mart 2027 Japonya etabına odaklanıyor. Aynı zamanda vaka (case) tartışmaları ve oturum arası deneyleriyle Biyoloji Zirvesi, Tıbbi Aromatik Bitkiler süreci, Bilim Şenliği hazırlıkları ve doğa gözlem gezileri birbirini besliyor.',
@@ -615,5 +615,5 @@ export const CONTACT_CONTENT = {
     'Türkiye – Japonya Uluslararası Ortak Bilim Projesi rotası (Seul, Sapporo, Kyoto, Tokyo) dışında gerçekleştirilen tüm BiyoKal projeleri, deneyleri, söyleşileri ve sergileri Kadıköy Anadolu Lisesi’nde yapılır.',
   locationNote:
     'Saha gezileri (Saint Joseph, Botanik Bahçesi, Mantar Gezisi) dışında ana merkezimiz Kadıköy Anadolu Lisesi’dir.',
-  heroImage: '/images/botanic-garden.jpg',
+  heroImage: './images/botanic-garden.jpg',
 };

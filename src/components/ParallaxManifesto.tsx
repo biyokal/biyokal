@@ -58,7 +58,7 @@ export function ParallaxManifesto({ onNavigate }: ParallaxManifestoProps) {
         ref={bgRef}
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center will-change-transform opacity-32"
-        style={{ backgroundImage: `url('/images/botanic-garden.jpg')` }}
+        style={{ backgroundImage: `url('./images/botanic-garden.jpg')` }}
       />
 
       <div
