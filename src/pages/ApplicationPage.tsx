@@ -9,7 +9,8 @@ import {
   EMPTY_APPLICATION,
   GRADE_LEVELS,
   MIN_MOTIVATION_WORDS,
-  SCRIPT_WEB_APP_URL,
+  GOOGLE_FORM_ENTRY_IDS,
+  GOOGLE_FORM_RESPONSE_URL,
   SUMMIT_INFO,
   SubmitStatus,
   countWords,
@@ -108,12 +109,24 @@ export function ApplicationPage() {
 
     setStatus('submitting');
     try {
-      // no-cors: yanıt okunamaz; yalnızca ağ hataları yakalanır.
-      await fetch(SCRIPT_WEB_APP_URL, {
+      // Google Forms formResponse, URL-encoded entry.<id> alanlarını bekler.
+      // no-cors yanıtı opaque olduğundan Google'ın formu kabul ettiğini
+      // istemci tarafında doğrulamak mümkün değildir; yalnızca ağ hatası yakalanır.
+      const formBody = new URLSearchParams();
+      (Object.entries(GOOGLE_FORM_ENTRY_IDS) as [
+        keyof typeof GOOGLE_FORM_ENTRY_IDS,
+        string,
+      ][]).forEach(([field, entryId]) => {
+        formBody.append(entryId, values[field].trim());
+      });
+
+      await fetch(GOOGLE_FORM_RESPONSE_URL, {
         method: 'POST',
         mode: 'no-cors',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(values),
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+        },
+        body: formBody.toString(),
       });
       setValues(EMPTY_APPLICATION);
       setStatus('success');

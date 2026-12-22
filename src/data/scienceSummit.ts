@@ -1,7 +1,26 @@
 /** Bilim Zirvesi başvuru formu: sabitler, seçenekler ve doğrulama. */
 
-export const SCRIPT_WEB_APP_URL =
-  'https://script.google.com/macros/s/AKfycbzUK4OZOLyKdY4oEiuKDVLH9egjMuqgCNNbMtJ4hnx3G-nuLWz_AZvcofWPql9hOd3G6Q/exec';
+export const GOOGLE_FORM_VIEW_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSceFW4dGC0_8eEFRWdUTXXH8xoj77SgHLj_beoyFKA6fGm9VQ/viewform';
+
+export const GOOGLE_FORM_RESPONSE_URL =
+  'https://docs.google.com/forms/d/e/1FAIpQLSceFW4dGC0_8eEFRWdUTXXH8xoj77SgHLj_beoyFKA6fGm9VQ/formResponse';
+
+/** Google Forms alan kimlikleri; ApplicationData alanlarıyla birebir eşleşir. */
+export const GOOGLE_FORM_ENTRY_IDS = {
+  fullName: 'entry.25353870',
+  school: 'entry.241563686',
+  grade: 'entry.395490923',
+  email: 'entry.87592351',
+  phone: 'entry.1005731075',
+  committee1: 'entry.780837564',
+  committee2: 'entry.995226729',
+  committee3: 'entry.324370136',
+  motivation: 'entry.945675744',
+  expectations: 'entry.1613502351',
+  diet: 'entry.974748848',
+  extra: 'entry.1340068389',
+} as const;
 
 export const SUMMIT_INFO = {
   formTitle: 'Kadıköy Anadolu Lisesi Bilim Zirvesi Başvuru Formu',
