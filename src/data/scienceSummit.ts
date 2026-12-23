@@ -1,10 +1,10 @@
 /** Bilim Zirvesi başvuru formu: sabitler, seçenekler ve doğrulama. */
 
 export const GOOGLE_FORM_VIEW_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSceFW4dGC0_8eEFRWdUTXXH8xoj77SgHLj_beoyFKA6fGm9VQ/viewform';
+  'https://docs.google.com/forms/d/e/1FAIpQLSckbizmuNFDsbZN18QFp9mWB1q3Z-ZmXe1s5aNYQ5PUk3YC_Q/viewform';
 
 export const GOOGLE_FORM_RESPONSE_URL =
-  'https://docs.google.com/forms/d/e/1FAIpQLSceFW4dGC0_8eEFRWdUTXXH8xoj77SgHLj_beoyFKA6fGm9VQ/formResponse';
+  'https://docs.google.com/forms/d/e/1FAIpQLSckbizmuNFDsbZN18QFp9mWB1q3Z-ZmXe1s5aNYQ5PUk3YC_Q/formResponse';
 
 /** Google Forms alan kimlikleri; ApplicationData alanlarıyla birebir eşleşir. */
 export const GOOGLE_FORM_ENTRY_IDS = {
@@ -32,11 +32,11 @@ export const SUMMIT_INFO = {
 
 export const GRADE_LEVELS = ['Hazırlık', '9.Sınıf', '10.Sınıf', '11.Sınıf'] as const;
 
-/** google-apps-script/Code.gs içindeki liste ile birebir aynı kalmalı. */
+/** Google Forms'taki seçeneklerle harfi harfine aynı kalmalı, yoksa Google gönderimi reddeder. */
 export const COMMITTEES = [
   'Duygusal Haritalama ve Zihin Okuma(Tıp)',
   'Optogenetiğin Tedavilerde Kullanılması(Tıp)',
-  'Güncel Dolaşım Sistemi Hastalıkları ve Kalp Krizi Sonrası Fibrosizin Önlenmesi(Tıp)',
+  'Kalp Krizi Sonrası Fibrosizin Önlenmesi ve Değerlendirilmesi(Tıp)',
   'Aşı ve Aşının İnsan Vücudundaki Etkileri(Tıp)',
   'Büyük Dil Modelleri ve İnsan Beynindeki Bilişsel Yük Devri(Bilişim)',
   'Genomik Verilerin Gizliliği ve Biyometrik Güvenlik(Bilişim)',
